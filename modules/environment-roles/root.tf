@@ -174,8 +174,11 @@ resource "aws_iam_role" "github_service_unavailable_deploy_role" {
 }
 
 resource "aws_iam_policy" "github_service_unavailable_deploy_policy" {
-  name   = "TDRGithubActionsDeployServiceUnavailablePolicy${title(var.tdr_environment)}"
-  policy = templatefile("${path.module}/templates/github_service_unavailable_deploy_policy.json.tpl", {})
+  name = "TDRGithubActionsDeployServiceUnavailablePolicy${title(var.tdr_environment)}"
+  policy = templatefile("${path.module}/templates/github_service_unavailable_deploy_policy.json.tpl", {
+    account_id  = data.aws_caller_identity.current.account_id,
+    environment = var.tdr_environment
+  })
 }
 
 resource "aws_iam_role_policy_attachment" "github_service_unavailable_attach" {
